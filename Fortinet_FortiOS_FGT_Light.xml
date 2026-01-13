@@ -1,0 +1,53 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <UserLang name="Fortinet_FortiOS_FGT" ext="conf cfg txt" udlVersion="2.1">
+    <Settings>
+      <Global caseIgnored="no" allowFoldOfComments="no" foldCompact="yes" forcePureLC="2" decimalSeparator="0"/>
+      <Prefix Keywords1="yes" Keywords2="yes" Keywords3="no" Keywords4="no" />
+    </Settings>
+
+    <KeywordLists>
+      <Keywords name="Comments">00# 01 02 03 04 05 06 07 08</Keywords>
+
+      <Keywords name="Operators1">= : ; , . / - _</Keywords>
+
+      <Keywords name="Keywords1">config edit set unset append next end show diagnose get execute select delete rename move clone</Keywords>
+
+      <Keywords name="Keywords2">
+        system global vdom router static firewall policy service address addrgrp interface zone vip ippool profile application ssl sso user local ldap radius group schedule shaper wanopt vpn ipsec phase1-interface phase2-interface ike route-map bgp ospf neighbor community prefix-list route-map health-check ha link-monitor session sync
+      </Keywords>
+
+      <Keywords name="Delimiters">00&quot; 01\ 02&quot;</Keywords>
+    </KeywordLists>
+
+    <Styles>
+      <!-- Default text (dark grey on white) -->
+      <WordsStyle name="DEFAULT" fgColor="000000" bgColor="FFFFFF"/>
+
+      <!-- Comments (green) -->
+      <WordsStyle name="COMMENTS" fgColor="008000" bgColor="FFFFFF" fontStyle="2"/>
+
+      <!-- Numbers (dark red) -->
+      <WordsStyle name="NUMBERS" fgColor="AA0000" bgColor="FFFFFF"/>
+
+      <!-- FortiOS commands -->
+      <WordsStyle name="KEYWORDS1" fgColor="0000CC" bgColor="FFFFFF" fontStyle="1"/>
+
+      <!-- FortiOS object types -->
+      <WordsStyle name="KEYWORDS2" fgColor="990099" bgColor="FFFFFF"/>
+
+      <!-- Operators -->
+      <WordsStyle name="OPERATORS" fgColor="CC6600" bgColor="FFFFFF"/>
+
+      <!-- Strings -->
+      <WordsStyle name="DELIMITERS1" fgColor="CC0000" bgColor="FFFFFF"/>
+    </Styles>
+
+    <Folding>
+      <OpenKeywords>config edit</OpenKeywords>
+      <MiddleKeywords>next</MiddleKeywords>
+      <CloseKeywords>end</CloseKeywords>
+    </Folding>
+  </UserLang>
+</NotepadPlus>
