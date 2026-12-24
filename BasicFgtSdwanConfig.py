@@ -13,7 +13,7 @@ This program will use your FortiGate REST API account (with super_admin privileg
 4) Configure a static route to your Internet SD-WAN zone.
 
 Set the API_KEY environment variable to your REST API admin key. For example in PowerShell:
-[System.Environment]::SetEnvironmentVariable("API_KEY","trnbrw313czxhG5y1hHnGHkcHpN1nm")
+[System.Environment]::SetEnvironmentVariable("API_KEY","<your REST API key>")
 '''
 
 # Import necessary libraries
@@ -152,20 +152,20 @@ def configureDefaultRoute(base_url, headers, vdom):
             else:
                 print(f"Failed to delete default route. Status code: {
                     response.status_code}")
+                return
+        # Create the new default route, whether or not there was one before
+        route_data = {
+            "dst": "0.0.0.0 0.0.0.0",
+            "comment": "Default static route created programmatically.",
+            "sdwan-zone": [{"name": "Internet SD-WAN"}]
+        }
+        response = requests.post(
+            f"{base_url}/cmdb/router/static?vdom={vdom}", headers=headers, json=route_data, verify=False)
+        if response.status_code == 200:
+            print("Default route set on the Internet SD-WAN zone successfully.")
         else:
-            # If no default route exists, create it
-            route_data = {
-                "dst": "0.0.0.0 0.0.0.0",
-                "comment": "Default static route created programmatically.",
-                "sdwan-zone": [{"name": "Internet SD-WAN"}]
-            }
-            response = requests.post(
-                f"{base_url}/cmdb/router/static?vdom={vdom}", headers=headers, json=route_data, verify=False)
-            if response.status_code == 200:
-                print("Default route set on the Internet SD-WAN zone successfully.")
-            else:
-                print(
-                    f"Failed to set default route on the Internet SD-WAN zone. Status code: {response.status_code}")
+            print(
+                f"Failed to set default route on the Internet SD-WAN zone. Status code: {response.status_code}")
     else:
         print(f"Failed to get the static routes. Status code: {
             response.status_code}")
